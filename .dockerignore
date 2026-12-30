@@ -1,11 +1,6 @@
-﻿.venv/
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.git/
-.vscode/
-models/
+.git
+.venv
+data
+models
+**/__pycache__
+**/*.egg-info

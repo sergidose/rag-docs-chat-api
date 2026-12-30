@@ -1,0 +1,42 @@
+{"question": "How do I declare a list of strings with type hints?", "sources": ["python-types.md"]}
+{"question": "How do I load a machine learning model once at startup?", "sources": ["advanced/events.md"]}
+{"question": "How do I limit what a token can do with scopes?", "sources": ["advanced/security/oauth2-scopes.md"]}
+{"question": "How do I generate a TypeScript client?", "sources": ["advanced/generate-clients.md"]}
+{"question": "How do I replace a dependency during tests?", "sources": ["advanced/testing-dependencies.md", "advanced/testing-database.md"]}
+{"question": "How do I measure how long each request takes?", "sources": ["tutorial/middleware.md"]}
+{"question": "How do I mount one FastAPI app under another?", "sources": ["advanced/sub-applications.md"]}
+{"question": "How do I add an example to a request body in the docs?", "sources": ["tutorial/schema-extra-example.md"]}
+{"question": "How do I ask for a username and password in a browser popup?", "sources": ["advanced/security/http-basic-auth.md"]}
+{"question": "What is the PATH variable?", "sources": ["environment-variables.md"]}
+{"question": "How can I stream a large file?", "sources": ["advanced/custom-response.md"]}
+{"question": "How do I get the client's IP address?", "sources": ["advanced/using-request-directly.md"]}
+{"question": "What is the difference between concurrency and parallelism?", "sources": ["async.md"]}
+{"question": "How can I split my app into several files?", "sources": ["tutorial/bigger-applications.md"]}
+{"question": "When should I use async def instead of def?", "sources": ["async.md"]}
+{"question": "How do I write a test for my API with pytest?", "sources": ["tutorial/testing.md"]}
+{"question": "How do I write async tests?", "sources": ["advanced/async-tests.md"]}
+{"question": "How do I compress responses with gzip?", "sources": ["advanced/middleware.md"]}
+{"question": "How do I run code after sending the response to the client?", "sources": ["tutorial/background-tasks.md"]}
+{"question": "How do I debug my app in VS Code?", "sources": ["tutorial/debugging.md"]}
+{"question": "How do I restrict a path parameter to a fixed set of values?", "sources": ["tutorial/path-params.md"]}
+{"question": "How do I upload several files at once?", "sources": ["tutorial/request-files.md"]}
+{"question": "How do I serve images and CSS files?", "sources": ["tutorial/static-files.md"]}
+{"question": "How do I run FastAPI behind Nginx or Traefik with a path prefix?", "sources": ["advanced/behind-a-proxy.md"]}
+{"question": "How do I send a file and form data in the same request?", "sources": ["tutorial/request-forms-and-files.md"]}
+{"question": "How do I add custom headers to a response?", "sources": ["advanced/response-headers.md", "tutorial/middleware.md", "advanced/response-directly.md"]}
+{"question": "How do I close the database session when the request ends?", "sources": ["tutorial/dependencies/dependencies-with-yield.md"]}
+{"question": "How do I mount a Flask application inside FastAPI?", "sources": ["advanced/wsgi.md"]}
+{"question": "How do I set a cookie in the response?", "sources": ["advanced/response-cookies.md"]}
+{"question": "How do I change the title and version shown in the docs page?", "sources": ["tutorial/metadata.md"]}
+{"question": "How do I create an Excel file with charts?", "sources": []}
+{"question": "How do I send an SMS with Twilio?", "sources": []}
+{"question": "Who won the football world cup in 2010?", "sources": []}
+{"question": "How do I write a Rust macro?", "sources": []}
+{"question": "How do I configure Kafka partitions?", "sources": []}
+{"question": "What does the enterprise plan cost?", "sources": []}
+{"question": "How do I resize images with Pillow?", "sources": []}
+{"question": "How do I set up a MongoDB replica set?", "sources": []}
+{"question": "How do I send a push notification to an iPhone?", "sources": []}
+{"question": "How do I create a Django admin panel?", "sources": []}
+{"question": "How do I train a neural network with PyTorch?", "sources": []}
+{"question": "How do I run a cron job every night?", "sources": []}

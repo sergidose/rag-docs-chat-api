@@ -1,0 +1,37 @@
+# kubectl create secret generic docs-qa --from-literal=API_KEYS=...
+# kubectl apply -f deploy/kubernetes.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: docs-qa, labels: {app: docs-qa}}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: docs-qa}}
+  template:
+    metadata:
+      labels: {app: docs-qa}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "8000", prometheus.io/path: /metrics}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: api
+          image: registry.example.com/docs-qa:1  # your image, with your documents inside: see the README
+          ports: [{containerPort: 8000}]
+          envFrom: [{secretRef: {name: docs-qa}}]
+          startupProbe: {httpGet: {path: /health, port: 8000}, failureThreshold: 30, periodSeconds: 2}
+          readinessProbe: {httpGet: {path: /health, port: 8000}}
+          livenessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 20}
+          resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 512Mi}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: docs-qa}
+spec:
+  selector: {app: docs-qa}
+  ports: [{port: 80, targetPort: 8000}]

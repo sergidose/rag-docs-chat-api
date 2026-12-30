@@ -1,0 +1,42 @@
+{"question": "How do I load settings from a .env file?", "sources": ["advanced/settings.md"]}
+{"question": "How do I make a path parameter greater than or equal to 1?", "sources": ["tutorial/path-params-numeric-validations.md"]}
+{"question": "How do I return a 404 when an item does not exist?", "sources": ["tutorial/handling-errors.md"]}
+{"question": "How do I get the current logged in user in an endpoint?", "sources": ["tutorial/security/get-current-user.md", "tutorial/security/simple-oauth2.md", "tutorial/security/oauth2-jwt.md"]}
+{"question": "What is the default status code for a successful POST and how do I change it?", "sources": ["tutorial/response-status-code.md", "advanced/additional-status-codes.md", "advanced/response-change-status-code.md"]}
+{"question": "My frontend on another port gets blocked by the browser, how do I allow it?", "sources": ["tutorial/cors.md"]}
+{"question": "How many worker processes should I start?", "sources": ["deployment/server-workers.md", "deployment/concepts.md", "deployment/docker.md"]}
+{"question": "How do I document a webhook my app will send?", "sources": ["advanced/openapi-webhooks.md"]}
+{"question": "How do I create a JWT token that expires?", "sources": ["tutorial/security/oauth2-jwt.md"]}
+{"question": "How do I get HTTPS certificates for free?", "sources": ["deployment/https.md"]}
+{"question": "How do I redirect to another URL?", "sources": ["advanced/custom-response.md", "advanced/response-directly.md"]}
+{"question": "How do I use Jinja templates?", "sources": ["advanced/templates.md"]}
+{"question": "How do I validate that a query string has at most 50 characters?", "sources": ["tutorial/query-params-str-validations.md"]}
+{"question": "How do I build a Docker image for my app?", "sources": ["deployment/docker.md"]}
+{"question": "How do I receive two JSON objects in one body?", "sources": ["tutorial/body-multiple-params.md"]}
+{"question": "How do I convert a model with dates into something JSON compatible?", "sources": ["tutorial/encoder.md", "tutorial/body-updates.md"]}
+{"question": "How do I read a custom header?", "sources": ["tutorial/header-params.md", "tutorial/header-param-models.md"]}
+{"question": "How do I apply a dependency to every endpoint in the application?", "sources": ["tutorial/dependencies/global-dependencies.md", "tutorial/bigger-applications.md"]}
+{"question": "How do I mark an endpoint as deprecated?", "sources": ["tutorial/path-operation-configuration.md"]}
+{"question": "How do I return HTML instead of JSON?", "sources": ["advanced/custom-response.md"]}
+{"question": "How do I receive form fields instead of JSON?", "sources": ["tutorial/request-forms.md", "tutorial/request-form-models.md"]}
+{"question": "How do I use websockets?", "sources": ["advanced/websockets.md"]}
+{"question": "How can I read a cookie?", "sources": ["tutorial/cookie-params.md", "tutorial/cookie-param-models.md"]}
+{"question": "Should I pin the version of FastAPI?", "sources": ["deployment/versions.md"]}
+{"question": "How do I update only some fields of an item with PATCH?", "sources": ["tutorial/body-updates.md"]}
+{"question": "How do I hide the password field from the response?", "sources": ["tutorial/response-model.md", "tutorial/extra-models.md"]}
+{"question": "How do I connect to a SQL database?", "sources": ["tutorial/sql-databases.md"]}
+{"question": "How do I make a query parameter optional?", "sources": ["tutorial/query-params.md", "tutorial/query-params-str-validations.md"]}
+{"question": "How do I hash passwords?", "sources": ["tutorial/security/oauth2-jwt.md"]}
+{"question": "How do I create a virtual environment?", "sources": ["virtual-environments.md"]}
+{"question": "How do I integrate Stripe payments?", "sources": []}
+{"question": "How do I use Vue components with Pinia?", "sources": []}
+{"question": "What is the vacation policy?", "sources": []}
+{"question": "How do I translate my website into French?", "sources": []}
+{"question": "How do I write a Terraform module for AWS Lambda?", "sources": []}
+{"question": "How do I read a barcode with the camera?", "sources": []}
+{"question": "How do I add rate limiting per user?", "sources": []}
+{"question": "How do I use GraphQL subscriptions?", "sources": []}
+{"question": "What are the office opening hours?", "sources": []}
+{"question": "How do I cancel my subscription?", "sources": []}
+{"question": "How do I bake sourdough bread?", "sources": []}
+{"question": "How do I publish an Android app in the Play Store?", "sources": []}

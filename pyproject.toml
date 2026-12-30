@@ -1,36 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
-name = "rag-docs-chat-api"
-version = "1.0.0"
-description = "RAG API for document Q&A — TF-IDF retrieval + optional Claude-powered generation"
+name = "docs-qa"
+version = "2.0.0"
+description = "Answers questions from your documentation, with checked citations, or says it does not know"
 readme = "README.md"
-license = { text = "MIT" }
-requires-python = ">=3.10"
-authors = [{ name = "Sergi Dose", email = "sergi.dose@gmail.com" }]
-keywords = ["rag", "nlp", "fastapi", "tfidf", "llm", "claude"]
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "numpy>=1.26",
+  "openai>=2",
+  "prometheus-client>=0.20",
+  "scikit-learn>=1.5",
+  "scipy>=1.11",
+  "uvicorn>=0.30",
+]
 
-[tool.setuptools]
-package-dir = { "" = "." }
+[project.optional-dependencies]
+dev = ["httpx>=0.27", "mypy>=1.10", "pytest>=8", "ruff>=0.6"]
 
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["src*", "app*"]
+[project.scripts]
+docs-qa = "docs_qa.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/docs_qa"]
+
+[tool.ruff]
+extend-exclude = ["examples"]
+line-length = 100
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+[[tool.mypy.overrides]]
+module = ["scipy.*", "sklearn.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-v --tb=short"
-
-[tool.coverage.run]
-source = ["src", "app"]
-omit = ["*/__pycache__/*"]
-
-[tool.coverage.report]
-show_missing = true
-fail_under = 60
-
-[tool.ruff]
-line-length = 100
-target-version = "py310"
-
-[tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
-ignore = ["E501"]
