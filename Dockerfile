@@ -1,22 +1,18 @@
-FROM python:3.12-slim
-
+# syntax=docker/dockerfile:1
+FROM ghcr.io/astral-sh/uv:0.14-python3.13-bookworm-slim AS build
 WORKDIR /app
-ENV PYTHONPATH=/app
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
+COPY pyproject.toml uv.lock README.md LICENSE ./
+RUN uv sync --locked --no-dev --no-install-project
+COPY src ./src
+RUN uv sync --locked --no-dev --no-editable
 
-COPY requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY app /app/app
-COPY src /app/src
-COPY scripts /app/scripts
-COPY data /app/data
-
-RUN mkdir -p /app/models
-
-ENV PORT=8000
+FROM python:3.13-slim-bookworm
+WORKDIR /app
+RUN useradd --uid 10001 --create-home app
+COPY --from=build /app/.venv /app/.venv
+COPY examples ./examples
+ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1
+USER 10001
 EXPOSE 8000
-
-HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
-
-CMD ["python", "scripts/start_api.py"]
+CMD ["docs-qa", "serve", "--host", "0.0.0.0"]

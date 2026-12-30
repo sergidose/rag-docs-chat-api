@@ -1,64 +1,26 @@
 name: CI
-
 on:
-  push:
-    branches: [main]
+  push: {branches: [main]}
   pull_request:
-    branches: [main]
-
+permissions: {contents: read}
 jobs:
-  lint-and-test:
-    name: Lint & Test (Python ${{ matrix.python-version }})
+  test:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.10", "3.12"]
-
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
-
-      - name: Install dependencies
-        run: |
-          pip install --upgrade pip
-          pip install -r requirements.txt -r requirements-dev.txt
-          pip install -e .
-
-      - name: Lint (ruff)
-        run: ruff check .
-
-      - name: Run tests with coverage
-        run: pytest --cov=src --cov=app --cov-report=xml -q
-        env:
-          PYTHONPATH: .
-
-      - name: Upload coverage to Codecov
-        if: matrix.python-version == '3.12'
-        uses: codecov/codecov-action@v4
-        with:
-          files: coverage.xml
-          fail_ci_if_error: false
-
-  docker-build:
-    name: Docker Build
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: {python-version: "3.13", enable-cache: true}
+      - run: uv sync --locked --all-extras
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest -q
+      - run: uv run docs-qa eval evals/test.jsonl --report report.md --min-top5 0.93 --min-refused 0.85
+      - run: cat report.md >> "$GITHUB_STEP_SUMMARY"
+  docker:
     runs-on: ubuntu-latest
-    needs: lint-and-test
-
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Build Docker image
-        run: docker build -t rag-docs-chat-api:${{ github.sha }} .
-
-      - name: Smoke test container
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach --wait
+      - name: The container answers
         run: |
-          docker run -d --name api -p 8000:8000 rag-docs-chat-api:${{ github.sha }}
-          sleep 5
-          curl --fail http://localhost:8000/health
-          docker stop api
+          curl -fsS localhost:8000/ask -H 'Content-Type: application/json' -d '{"question": "How do I hash passwords?"}' | grep oauth2-jwt.md
